@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <h1>My Task Tracker</h1>
+        <p>Organize your daily tasks!</p>
+
+        <!-- Add Task -->
+        <div class="task-input">
+            <input type="text" id="taskInput"
+                   placeholder="Enter your task">
+
+            <select id="taskCategory">
+                <option value="Study">Study</option>
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+            </select>
+
+            <input type="date" id="dueDate">
+
+            <button onclick="addTask()">Add Task</button>
+        </div>
+
+        <!-- Statistics -->
+        <div class="statistics">
+            <div>
+                <h3 id="totalTasks">0</h3>
+                <p>Total Tasks</p>
+            </div>
+
+            <div>
+                <h3 id="completedTasks">0</h3>
+                <p>Completed</p>
+            </div>
+
+            <div>
+                <h3 id="pendingTasks">0</h3>
+                <p>Pending</p>
+            </div>
+        </div>
+
+        <!-- Search -->
+        <input type="text" id="searchInput"
+               placeholder="Search your tasks..."
+               oninput="displayTasks()">
+
+        <!-- Filter -->
+        <select id="taskFilter" onchange="displayTasks()">
+            <option value="All">All Tasks</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+        </select>
+
+        <h2>My Tasks</h2>
+
+        <ul id="taskList"></ul>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
